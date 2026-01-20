@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "habit-tracker-cli"
+version = "0.1.0"
+description = "Offline-first habit tracker CLI using SQLite"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "meday" }]
+license = { file = "LICENSE" }
+dependencies = [
+	"typer>=0.9.0",
+	"rich>=13.7.0",
+	"prompt_toolkit>=3.0.43"
+]
+
+[project.scripts]
+habit-tracker = "habit_tracker.cli:entrypoint"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pyright]
+extraPaths = ["src"]
